@@ -1,0 +1,642 @@
+{
+  "configuration" : {
+    "scope" : "SoftwareSystem"
+  },
+  "description" : "Description",
+  "documentation" : { },
+  "id" : 1,
+  "lastModifiedAgent" : "structurizr-ui",
+  "lastModifiedDate" : "2026-06-06T18:44:45Z",
+  "model" : {
+    "people" : [ {
+      "id" : "1",
+      "name" : "Авторизованный клиент банка",
+      "properties" : {
+        "structurizr.dsl.identifier" : "user"
+      },
+      "relationships" : [ {
+        "description" : "Просмотр акций, новостей, списка депозитов для открытия, заявки на открытие депозитов",
+        "destinationId" : "11",
+        "id" : "25",
+        "sourceId" : "1",
+        "tags" : "Relationship",
+        "technology" : "Web browser"
+      }, {
+        "description" : "Просмотр акций, новостей, списка депозитов для открытия, заявки на открытие депозитов",
+        "destinationId" : "10",
+        "id" : "26",
+        "linkedRelationshipId" : "25",
+        "sourceId" : "1",
+        "technology" : "Web browser"
+      }, {
+        "description" : "Просмотр счёта(ов), депозитов, открытие новых депозитов",
+        "destinationId" : "13",
+        "id" : "27",
+        "sourceId" : "1",
+        "tags" : "Relationship",
+        "technology" : "Web browser"
+      } ],
+      "tags" : "Element,Person"
+    }, {
+      "id" : "2",
+      "name" : "Неавторизованный клиент банка",
+      "properties" : {
+        "structurizr.dsl.identifier" : "userGuest"
+      },
+      "relationships" : [ {
+        "description" : "Просмотр акций, новостей, списка депозитов для открытия, заявки на открытие депозитов",
+        "destinationId" : "11",
+        "id" : "23",
+        "sourceId" : "2",
+        "tags" : "Relationship",
+        "technology" : "Web browser"
+      }, {
+        "description" : "Просмотр акций, новостей, списка депозитов для открытия, заявки на открытие депозитов",
+        "destinationId" : "10",
+        "id" : "24",
+        "linkedRelationshipId" : "23",
+        "sourceId" : "2",
+        "technology" : "Web browser"
+      } ],
+      "tags" : "Element,Person"
+    }, {
+      "id" : "3",
+      "name" : "Менеджер front-офиса",
+      "properties" : {
+        "structurizr.dsl.identifier" : "managerFront"
+      },
+      "relationships" : [ {
+        "description" : "Осуществляет формирование заявок и открытие депозитов",
+        "destinationId" : "17",
+        "id" : "28",
+        "sourceId" : "3",
+        "tags" : "Relationship",
+        "technology" : "Web browser / Desktop App"
+      }, {
+        "description" : "Осуществляет формирование заявок и открытие депозитов",
+        "destinationId" : "10",
+        "id" : "29",
+        "linkedRelationshipId" : "28",
+        "sourceId" : "3",
+        "technology" : "Web browser / Desktop App"
+      } ],
+      "tags" : "Element,Person"
+    }, {
+      "id" : "4",
+      "name" : "Менеджер по депозитам back-офиса",
+      "properties" : {
+        "structurizr.dsl.identifier" : "managerDeposit"
+      },
+      "relationships" : [ {
+        "description" : "Обработка заявок на открытие депозита",
+        "destinationId" : "17",
+        "id" : "30",
+        "sourceId" : "4",
+        "tags" : "Relationship",
+        "technology" : "Web browser / Desktop App"
+      }, {
+        "description" : "Обработка заявок на открытие депозита",
+        "destinationId" : "10",
+        "id" : "31",
+        "linkedRelationshipId" : "30",
+        "sourceId" : "4",
+        "technology" : "Web browser / Desktop App"
+      } ],
+      "tags" : "Element,Person"
+    }, {
+      "id" : "5",
+      "name" : "Оператор call-центра",
+      "properties" : {
+        "structurizr.dsl.identifier" : "operator"
+      },
+      "relationships" : [ {
+        "description" : "Регистрирует заявки на открытие депозита",
+        "destinationId" : "8",
+        "id" : "32",
+        "sourceId" : "5",
+        "tags" : "Relationship"
+      } ],
+      "tags" : "Element,Person"
+    }, {
+      "id" : "6",
+      "name" : "Оператор партнёрского call-центра",
+      "properties" : {
+        "structurizr.dsl.identifier" : "operatorPart"
+      },
+      "relationships" : [ {
+        "description" : "Регистрирует заявки на открытие депозита",
+        "destinationId" : "7",
+        "id" : "33",
+        "sourceId" : "6",
+        "tags" : "Relationship"
+      } ],
+      "tags" : "Element,Person"
+    } ],
+    "softwareSystems" : [ {
+      "description" : "Дополнительный call-центр при высокой нагрузке на основной",
+      "documentation" : { },
+      "id" : "7",
+      "name" : "Система партнёрского call-центр",
+      "properties" : {
+        "structurizr.dsl.identifier" : "partnerCallCenter"
+      },
+      "tags" : "Element,Software System,External"
+    }, {
+      "description" : "Работает на платформе подрядчика Y",
+      "documentation" : { },
+      "id" : "8",
+      "name" : "Система call-центра",
+      "properties" : {
+        "structurizr.dsl.identifier" : "callCenter"
+      },
+      "relationships" : [ {
+        "description" : "Запрашивает список открытых заявок, оставленных в call-центре",
+        "destinationId" : "7",
+        "id" : "49",
+        "sourceId" : "8",
+        "tags" : "Relationship",
+        "technology" : "HTTPS, JSON"
+      } ],
+      "tags" : "Element,Software System,External"
+    }, {
+      "description" : "Осуществляет рассылку SMS",
+      "documentation" : { },
+      "id" : "9",
+      "name" : "Телеком-оператор ",
+      "properties" : {
+        "structurizr.dsl.identifier" : "telecom"
+      },
+      "tags" : "Element,Software System,External"
+    }, {
+      "containers" : [ {
+        "description" : "Веб-сайт банка: маркетинговые предложения, создание заявок на открытие депозита",
+        "documentation" : { },
+        "id" : "11",
+        "name" : "Сайт",
+        "properties" : {
+          "structurizr.dsl.identifier" : "bank.wa"
+        },
+        "relationships" : [ {
+          "description" : "Читает список депозитов, пишет заявки",
+          "destinationId" : "12",
+          "id" : "45",
+          "sourceId" : "11",
+          "tags" : "Relationship",
+          "technology" : "SQL"
+        }, {
+          "description" : "Сообщает о заявке на открытие депозита",
+          "destinationId" : "21",
+          "id" : "46",
+          "sourceId" : "11",
+          "tags" : "Relationship",
+          "technology" : "JSON"
+        } ],
+        "tags" : "Element,Container,WebUI",
+        "technology" : "PHP, React.js"
+      }, {
+        "description" : "Основная логика работы системы (PL-SQL) и хранение данных",
+        "documentation" : { },
+        "id" : "12",
+        "name" : "БД Сайта",
+        "properties" : {
+          "structurizr.dsl.identifier" : "bank.waDB"
+        },
+        "tags" : "Element,Container,Database",
+        "technology" : "Oracle, PL-SQL"
+      }, {
+        "components" : [ {
+          "description" : "Поддерживается и банком, и подрядчиком Х",
+          "documentation" : { },
+          "id" : "14",
+          "name" : "Пользовательский интерфейс",
+          "properties" : {
+            "structurizr.dsl.identifier" : "bank.onlineBankApp.ui"
+          },
+          "tags" : "Element,Component,WebUI"
+        }, {
+          "description" : "Основная логика, поддержка подрядчиком X",
+          "documentation" : { },
+          "id" : "15",
+          "name" : "Ядро системы",
+          "properties" : {
+            "structurizr.dsl.identifier" : "bank.onlineBankApp.core"
+          },
+          "tags" : "Element,Component",
+          "technology" : "ASP.NET MVC 4.5, .NET Framework 4.5, MS SQL"
+        } ],
+        "description" : "Приложение для клиентов, поддержка подрядчиком X",
+        "documentation" : { },
+        "id" : "13",
+        "name" : "Онлайн-банк",
+        "properties" : {
+          "structurizr.dsl.identifier" : "bank.onlineBankApp"
+        },
+        "relationships" : [ {
+          "description" : "Обращается за списком депозитов",
+          "destinationId" : "17",
+          "id" : "34",
+          "sourceId" : "13",
+          "tags" : "Relationship",
+          "technology" : "HTTP, JSON"
+        }, {
+          "description" : "Считывает изменения в процентных ставках, списка депозитов и их статусов",
+          "destinationId" : "21",
+          "id" : "35",
+          "sourceId" : "13",
+          "tags" : "Relationship",
+          "technology" : "JSON"
+        }, {
+          "description" : "Сообщает о заявке на открытие депозита",
+          "destinationId" : "21",
+          "id" : "36",
+          "sourceId" : "13",
+          "tags" : "Relationship",
+          "technology" : "JSON"
+        }, {
+          "description" : "Читает и пишет",
+          "destinationId" : "16",
+          "id" : "37",
+          "sourceId" : "13",
+          "tags" : "Relationship",
+          "technology" : "SQL"
+        } ],
+        "tags" : "Element,Container,WebUI",
+        "technology" : "ASP.NET MVC 4.5, .NET Framework 4.5, MS SQL"
+      }, {
+        "documentation" : { },
+        "id" : "16",
+        "name" : "БД Онлайн-банка",
+        "properties" : {
+          "structurizr.dsl.identifier" : "bank.onlineBankAppDB"
+        },
+        "tags" : "Element,Container,Database",
+        "technology" : "MS SQL"
+      }, {
+        "description" : "Десктопный клиент АБС",
+        "documentation" : { },
+        "id" : "17",
+        "name" : "АБС",
+        "properties" : {
+          "structurizr.dsl.identifier" : "bank.abs"
+        },
+        "relationships" : [ {
+          "description" : "Обработка и хранение данных",
+          "destinationId" : "18",
+          "id" : "38",
+          "sourceId" : "17",
+          "tags" : "Relationship",
+          "technology" : "PL-SQL"
+        }, {
+          "description" : "Отправляет комманду на оповещение клиента",
+          "destinationId" : "19",
+          "id" : "39",
+          "sourceId" : "17",
+          "tags" : "Relationship"
+        }, {
+          "description" : "Запрашивает список открытых заявок, оставленных в call-центре",
+          "destinationId" : "8",
+          "id" : "40",
+          "sourceId" : "17",
+          "tags" : "Relationship"
+        }, {
+          "description" : "Считывает заявки на открытие депозита с возможной для него",
+          "destinationId" : "21",
+          "id" : "42",
+          "sourceId" : "17",
+          "tags" : "Relationship"
+        } ],
+        "tags" : "Element,Container,ABS",
+        "technology" : "Delphi"
+      }, {
+        "description" : "Основная логика работы системы (PL-SQL) и хранение данных",
+        "documentation" : { },
+        "id" : "18",
+        "name" : "АБС БД",
+        "properties" : {
+          "structurizr.dsl.identifier" : "bank.absDB"
+        },
+        "tags" : "Element,Container,Database",
+        "technology" : "Oracle, PL-SQL"
+      }, {
+        "description" : "Обеспечивает взаимодействие с телеком-оператором X",
+        "documentation" : { },
+        "id" : "19",
+        "name" : "SMS-шлюз",
+        "properties" : {
+          "structurizr.dsl.identifier" : "bank.telecomGateway"
+        },
+        "relationships" : [ {
+          "description" : "Запрашивает отправку SMS",
+          "destinationId" : "9",
+          "id" : "47",
+          "sourceId" : "19",
+          "tags" : "Relationship",
+          "technology" : "HTTP, JSON"
+        } ],
+        "tags" : "Element,Container"
+      }, {
+        "description" : "XLS документы процентных ставок и т.д.",
+        "documentation" : { },
+        "id" : "20",
+        "name" : "Хранилище файлов",
+        "properties" : {
+          "structurizr.dsl.identifier" : "bank.filesStorage"
+        },
+        "tags" : "Element,Container,Database"
+      }, {
+        "documentation" : { },
+        "id" : "21",
+        "name" : "Очередь сообщений",
+        "properties" : {
+          "structurizr.dsl.identifier" : "bank.messageBus"
+        },
+        "tags" : "Element,Container,Bus",
+        "technology" : "Kafka"
+      }, {
+        "description" : "Инкапсулирует процесс получения актуальных процентных ставок",
+        "documentation" : { },
+        "id" : "22",
+        "name" : "Процентные ставки",
+        "properties" : {
+          "structurizr.dsl.identifier" : "bank.ratesService"
+        },
+        "relationships" : [ {
+          "description" : "Считывает изменения в ежедневном XLS-отчёте по процентным ставкам",
+          "destinationId" : "20",
+          "id" : "43",
+          "sourceId" : "22",
+          "tags" : "Relationship",
+          "technology" : "Inotify/PhpSpreadsheet"
+        }, {
+          "description" : "Сообщает об изменениях в процентных ставках",
+          "destinationId" : "21",
+          "id" : "44",
+          "sourceId" : "22",
+          "tags" : "Relationship",
+          "technology" : "JSON"
+        } ],
+        "tags" : "Element,Container,Microservice",
+        "technology" : "PHP, PhpSpreadsheet/SimpleXLSX"
+      } ],
+      "documentation" : { },
+      "id" : "10",
+      "name" : "Банк Стандарт",
+      "properties" : {
+        "structurizr.dsl.identifier" : "bank"
+      },
+      "relationships" : [ {
+        "description" : "Запрашивает список открытых заявок, оставленных в call-центре",
+        "destinationId" : "8",
+        "id" : "41",
+        "linkedRelationshipId" : "40",
+        "sourceId" : "10"
+      }, {
+        "description" : "Запрашивает отправку SMS",
+        "destinationId" : "9",
+        "id" : "48",
+        "linkedRelationshipId" : "47",
+        "sourceId" : "10",
+        "technology" : "HTTP, JSON"
+      } ],
+      "tags" : "Element,Software System"
+    } ]
+  },
+  "name" : "Bank Standart",
+  "properties" : {
+    "structurizr.inspection.info" : "0",
+    "structurizr.inspection.ignore" : "0",
+    "structurizr.inspection.error" : "26",
+    "structurizr.inspection.warning" : "0",
+    "structurizr.dsl" : "d29ya3NwYWNlICJCYW5rIFN0YW5kYXJ0IiAiRGVzY3JpcHRpb24iIHsKCiAgICAhaWRlbnRpZmllcnMgaGllcmFyY2hpY2FsCgogICAgbW9kZWwgewogICAgICAgIHVzZXIgPSBwZXJzb24gItCQ0LLRgtC+0YDQuNC30L7QstCw0L3QvdGL0Lkg0LrQu9C40LXQvdGCINCx0LDQvdC60LAiCiAgICAgICAgdXNlckd1ZXN0ID0gcGVyc29uICLQndC10LDQstGC0L7RgNC40LfQvtCy0LDQvdC90YvQuSDQutC70LjQtdC90YIg0LHQsNC90LrQsCIKICAgICAgICBtYW5hZ2VyRnJvbnQgPSBwZXJzb24gItCc0LXQvdC10LTQttC10YAgZnJvbnQt0L7RhNC40YHQsCIKICAgICAgICBtYW5hZ2VyRGVwb3NpdCA9IHBlcnNvbiAi0JzQtdC90LXQtNC20LXRgCDQv9C+INC00LXQv9C+0LfQuNGC0LDQvCBiYWNrLdC+0YTQuNGB0LAiCiAgICAgICAgb3BlcmF0b3IgPSBwZXJzb24gItCe0L/QtdGA0LDRgtC+0YAgY2FsbC3RhtC10L3RgtGA0LAiCiAgICAgICAgb3BlcmF0b3JQYXJ0ID0gcGVyc29uICLQntC/0LXRgNCw0YLQvtGAINC/0LDRgNGC0L3RkdGA0YHQutC+0LPQviBjYWxsLdGG0LXQvdGC0YDQsCIKCiAgICAgICAgcGFydG5lckNhbGxDZW50ZXIgPSBzb2Z0d2FyZVN5c3RlbSAi0KHQuNGB0YLQtdC80LAg0L/QsNGA0YLQvdGR0YDRgdC60L7Qs9C+IGNhbGwt0YbQtdC90YLRgCIgewogICAgICAgICAgICB0YWdzICJFeHRlcm5hbCIKICAgICAgICAgICAgZGVzY3JpcHRpb24gItCU0L7Qv9C+0LvQvdC40YLQtdC70YzQvdGL0LkgY2FsbC3RhtC10L3RgtGAINC/0YDQuCDQstGL0YHQvtC60L7QuSDQvdCw0LPRgNGD0LfQutC1INC90LAg0L7RgdC90L7QstC90L7QuSIKICAgICAgICB9CgogICAgICAgIGNhbGxDZW50ZXIgPSBzb2Z0d2FyZVN5c3RlbSAi0KHQuNGB0YLQtdC80LAgY2FsbC3RhtC10L3RgtGA0LAiIHsKICAgICAgICAgICAgdGFncyAiRXh0ZXJuYWwiCiAgICAgICAgICAgIGRlc2NyaXB0aW9uICLQoNCw0LHQvtGC0LDQtdGCINC90LAg0L/Qu9Cw0YLRhNC+0YDQvNC1INC/0L7QtNGA0Y/QtNGH0LjQutCwIFkiCiAgICAgICAgfQoKICAgICAgICB0ZWxlY29tID0gc29mdHdhcmVTeXN0ZW0gItCi0LXQu9C10LrQvtC8LdC+0L/QtdGA0LDRgtC+0YAgIiB7CiAgICAgICAgICAgIHRhZ3MgIkV4dGVybmFsIgogICAgICAgICAgICBkZXNjcmlwdGlvbiAi0J7RgdGD0YnQtdGB0YLQstC70Y/QtdGCINGA0LDRgdGB0YvQu9C60YMgU01TIgogICAgICAgIH0KCiAgICAgICAgYmFuayA9IHNvZnR3YXJlU3lzdGVtICLQkdCw0L3QuiDQodGC0LDQvdC00LDRgNGCIiB7CiAgICAgICAgICAgIHdhID0gY29udGFpbmVyICLQodCw0LnRgiIgewogICAgICAgICAgICAgICAgdGFncyAiV2ViVUkiCiAgICAgICAgICAgICAgICBkZXNjcmlwdGlvbiAi0JLQtdCxLdGB0LDQudGCINCx0LDQvdC60LA6INC80LDRgNC60LXRgtC40L3Qs9C+0LLRi9C1INC/0YDQtdC00LvQvtC20LXQvdC40Y8sINGB0L7Qt9C00LDQvdC40LUg0LfQsNGP0LLQvtC6INC90LAg0L7RgtC60YDRi9GC0LjQtSDQtNC10L/QvtC30LjRgtCwIgogICAgICAgICAgICAgICAgdGVjaG5vbG9neSAiUEhQLCBSZWFjdC5qcyIKICAgICAgICAgICAgfQoKICAgICAgICAgICAgd2FEQiA9IGNvbnRhaW5lciAi0JHQlCDQodCw0LnRgtCwIiB7CiAgICAgICAgICAgICAgICB0YWdzICJEYXRhYmFzZSIKICAgICAgICAgICAgICAgIGRlc2NyaXB0aW9uICLQntGB0L3QvtCy0L3QsNGPINC70L7Qs9C40LrQsCDRgNCw0LHQvtGC0Ysg0YHQuNGB0YLQtdC80YsgKFBMLVNRTCkg0Lgg0YXRgNCw0L3QtdC90LjQtSDQtNCw0L3QvdGL0YUiCiAgICAgICAgICAgICAgICB0ZWNobm9sb2d5ICJPcmFjbGUsIFBMLVNRTCIKICAgICAgICAgICAgfQoKICAgICAgICAgICAgb25saW5lQmFua0FwcCA9IGNvbnRhaW5lciAi0J7QvdC70LDQudC9LdCx0LDQvdC6IiB7CiAgICAgICAgICAgICAgICB0YWdzICJXZWJVSSIKICAgICAgICAgICAgICAgIGRlc2NyaXB0aW9uICLQn9GA0LjQu9C+0LbQtdC90LjQtSDQtNC70Y8g0LrQu9C40LXQvdGC0L7Qsiwg0L/QvtC00LTQtdGA0LbQutCwINC/0L7QtNGA0Y/QtNGH0LjQutC+0LwgWCIKICAgICAgICAgICAgICAgIHRlY2hub2xvZ3kgIkFTUC5ORVQgTVZDIDQuNSwgLk5FVCBGcmFtZXdvcmsgNC41LCBNUyBTUUwiCgogICAgICAgICAgICAgICAgdWkgPSBjb21wb25lbnQgItCf0L7Qu9GM0LfQvtCy0LDRgtC10LvRjNGB0LrQuNC5INC40L3RgtC10YDRhNC10LnRgSIgewogICAgICAgICAgICAgICAgICAgIHRhZ3MgIldlYlVJIgogICAgICAgICAgICAgICAgICAgIGRlc2NyaXB0aW9uICLQn9C+0LTQtNC10YDQttC40LLQsNC10YLRgdGPINC4INCx0LDQvdC60L7QvCwg0Lgg0L/QvtC00YDRj9C00YfQuNC60L7QvCDQpSIKICAgICAgICAgICAgICAgIH0KCiAgICAgICAgICAgICAgICBjb3JlID0gY29tcG9uZW50ICLQr9C00YDQviDRgdC40YHRgtC10LzRiyIgewogICAgICAgICAgICAgICAgICAgIGRlc2NyaXB0aW9uICLQntGB0L3QvtCy0L3QsNGPINC70L7Qs9C40LrQsCwg0L/QvtC00LTQtdGA0LbQutCwINC/0L7QtNGA0Y/QtNGH0LjQutC+0LwgWCIKICAgICAgICAgICAgICAgICAgICB0ZWNobm9sb2d5ICJBU1AuTkVUIE1WQyA0LjUsIC5ORVQgRnJhbWV3b3JrIDQuNSwgTVMgU1FMIgogICAgICAgICAgICAgICAgfQogICAgICAgICAgICB9CgogICAgICAgICAgICBvbmxpbmVCYW5rQXBwREIgPSBjb250YWluZXIgItCR0JQg0J7QvdC70LDQudC9LdCx0LDQvdC60LAiIHsKICAgICAgICAgICAgICAgIHRhZ3MgIkRhdGFiYXNlIgogICAgICAgICAgICAgICAgdGVjaG5vbG9neSAiTVMgU1FMIgogICAgICAgICAgICB9CgogICAgICAgICAgICBhYnMgPSBjb250YWluZXIgItCQ0JHQoSIgewogICAgICAgICAgICAgICAgdGFncyAiQUJTIgogICAgICAgICAgICAgICAgZGVzY3JpcHRpb24gItCU0LXRgdC60YLQvtC/0L3Ri9C5INC60LvQuNC10L3RgiDQkNCR0KEiCiAgICAgICAgICAgICAgICB0ZWNobm9sb2d5ICJEZWxwaGkiCiAgICAgICAgICAgIH0KCiAgICAgICAgICAgICBhYnNEQiA9IGNvbnRhaW5lciAi0JDQkdChINCR0JQiIHsKICAgICAgICAgICAgICAgIHRhZ3MgIkRhdGFiYXNlIgogICAgICAgICAgICAgICAgZGVzY3JpcHRpb24gItCe0YHQvdC+0LLQvdCw0Y8g0LvQvtCz0LjQutCwINGA0LDQsdC+0YLRiyDRgdC40YHRgtC10LzRiyAoUEwtU1FMKSDQuCDRhdGA0LDQvdC10L3QuNC1INC00LDQvdC90YvRhSIKICAgICAgICAgICAgICAgIHRlY2hub2xvZ3kgIk9yYWNsZSwgUEwtU1FMIgogICAgICAgICAgICB9CgogICAgICAgICAgICB0ZWxlY29tR2F0ZXdheSA9IGNvbnRhaW5lciAiU01TLdGI0LvRjtC3IiB7CiAgICAgICAgICAgICAgICBkZXNjcmlwdGlvbiAi0J7QsdC10YHQv9C10YfQuNCy0LDQtdGCINCy0LfQsNC40LzQvtC00LXQudGB0YLQstC40LUg0YEg0YLQtdC70LXQutC+0Lwt0L7Qv9C10YDQsNGC0L7RgNC+0LwgWCIKICAgICAgICAgICAgfQoKICAgICAgICAgICAgZmlsZXNTdG9yYWdlID0gY29udGFpbmVyICLQpdGA0LDQvdC40LvQuNGJ0LUg0YTQsNC50LvQvtCyIiB7CiAgICAgICAgICAgICAgICB0YWdzICJEYXRhYmFzZSIKICAgICAgICAgICAgICAgIGRlc2NyaXB0aW9uICJYTFMg0LTQvtC60YPQvNC10L3RgtGLINC/0YDQvtGG0LXQvdGC0L3Ri9GFINGB0YLQsNCy0L7QuiDQuCDRgi7QtC4iCiAgICAgICAgICAgIH0KCiAgICAgICAgICAgIG1lc3NhZ2VCdXMgPSBjb250YWluZXIgItCe0YfQtdGA0LXQtNGMINGB0L7QvtCx0YnQtdC90LjQuSIgewogICAgICAgICAgICAgICAgdGFncyAiQnVzIgogICAgICAgICAgICAgICAgdGVjaG5vbG9neSAiS2Fma2EiCiAgICAgICAgICAgIH0KCiAgICAgICAgICAgIHJhdGVzU2VydmljZSA9IGNvbnRhaW5lciAi0J/RgNC+0YbQtdC90YLQvdGL0LUg0YHRgtCw0LLQutC4IiB7CiAgICAgICAgICAgICAgICB0YWdzICJNaWNyb3NlcnZpY2UiCiAgICAgICAgICAgICAgICBkZXNjcmlwdGlvbiAi0JjQvdC60LDQv9GB0YPQu9C40YDRg9C10YIg0L/RgNC+0YbQtdGB0YEg0L/QvtC70YPRh9C10L3QuNGPINCw0LrRgtGD0LDQu9GM0L3Ri9GFINC/0YDQvtGG0LXQvdGC0L3Ri9GFINGB0YLQsNCy0L7QuiIKICAgICAgICAgICAgICAgIHRlY2hub2xvZ3kgIlBIUCwgUGhwU3ByZWFkc2hlZXQvU2ltcGxlWExTWCIKICAgICAgICAgICAgfQogICAgICAgIH0KCiAgICAgICAgdXNlckd1ZXN0IC0+IGJhbmsud2EgItCf0YDQvtGB0LzQvtGC0YAg0LDQutGG0LjQuSwg0L3QvtCy0L7RgdGC0LXQuSwg0YHQv9C40YHQutCwINC00LXQv9C+0LfQuNGC0L7QsiDQtNC70Y8g0L7RgtC60YDRi9GC0LjRjywg0LfQsNGP0LLQutC4INC90LAg0L7RgtC60YDRi9GC0LjQtSDQtNC10L/QvtC30LjRgtC+0LIiICJXZWIgYnJvd3NlciIKICAgICAgICB1c2VyIC0+IGJhbmsud2EgItCf0YDQvtGB0LzQvtGC0YAg0LDQutGG0LjQuSwg0L3QvtCy0L7RgdGC0LXQuSwg0YHQv9C40YHQutCwINC00LXQv9C+0LfQuNGC0L7QsiDQtNC70Y8g0L7RgtC60YDRi9GC0LjRjywg0LfQsNGP0LLQutC4INC90LAg0L7RgtC60YDRi9GC0LjQtSDQtNC10L/QvtC30LjRgtC+0LIiICJXZWIgYnJvd3NlciIKICAgICAgICB1c2VyIC0+IGJhbmsub25saW5lQmFua0FwcCAi0J/RgNC+0YHQvNC+0YLRgCDRgdGH0ZHRgtCwKNC+0LIpLCDQtNC10L/QvtC30LjRgtC+0LIsINC+0YLQutGA0YvRgtC40LUg0L3QvtCy0YvRhSDQtNC10L/QvtC30LjRgtC+0LIiICJXZWIgYnJvd3NlciIKCiAgICAgICAgbWFuYWdlckZyb250IC0+IGJhbmsuYWJzICLQntGB0YPRidC10YHRgtCy0LvRj9C10YIg0YTQvtGA0LzQuNGA0L7QstCw0L3QuNC1INC30LDRj9Cy0L7QuiDQuCDQvtGC0LrRgNGL0YLQuNC1INC00LXQv9C+0LfQuNGC0L7QsiIgIldlYiBicm93c2VyIC8gRGVza3RvcCBBcHAiCgogICAgICAgIG1hbmFnZXJEZXBvc2l0IC0+IGJhbmsuYWJzICLQntCx0YDQsNCx0L7RgtC60LAg0LfQsNGP0LLQvtC6INC90LAg0L7RgtC60YDRi9GC0LjQtSDQtNC10L/QvtC30LjRgtCwIiAiV2ViIGJyb3dzZXIgLyBEZXNrdG9wIEFwcCIKCiAgICAgICAgb3BlcmF0b3IgLT4gY2FsbENlbnRlciAi0KDQtdCz0LjRgdGC0YDQuNGA0YPQtdGCINC30LDRj9Cy0LrQuCDQvdCwINC+0YLQutGA0YvRgtC40LUg0LTQtdC/0L7Qt9C40YLQsCIKICAgICAgICBvcGVyYXRvclBhcnQgLT4gcGFydG5lckNhbGxDZW50ZXIgItCg0LXQs9C40YHRgtGA0LjRgNGD0LXRgiDQt9Cw0Y/QstC60Lgg0L3QsCDQvtGC0LrRgNGL0YLQuNC1INC00LXQv9C+0LfQuNGC0LAiCgogICAgICAgIGJhbmsub25saW5lQmFua0FwcCAtPiBiYW5rLmFicyAi0J7QsdGA0LDRidCw0LXRgtGB0Y8g0LfQsCDRgdC/0LjRgdC60L7QvCDQtNC10L/QvtC30LjRgtC+0LIiICJIVFRQLCBKU09OIgogICAgICAgIGJhbmsub25saW5lQmFua0FwcCAtPiBiYW5rLm1lc3NhZ2VCdXMgItCh0YfQuNGC0YvQstCw0LXRgiDQuNC30LzQtdC90LXQvdC40Y8g0LIg0L/RgNC+0YbQtdC90YLQvdGL0YUg0YHRgtCw0LLQutCw0YUsINGB0L/QuNGB0LrQsCDQtNC10L/QvtC30LjRgtC+0LIg0Lgg0LjRhSDRgdGC0LDRgtGD0YHQvtCyIiAiSlNPTiIKICAgICAgICBiYW5rLm9ubGluZUJhbmtBcHAgLT4gYmFuay5tZXNzYWdlQnVzICLQodC+0L7QsdGJ0LDQtdGCINC+INC30LDRj9Cy0LrQtSDQvdCwINC+0YLQutGA0YvRgtC40LUg0LTQtdC/0L7Qt9C40YLQsCIgIkpTT04iCiAgICAgICAgYmFuay5vbmxpbmVCYW5rQXBwIC0+IGJhbmsub25saW5lQmFua0FwcERCICLQp9C40YLQsNC10YIg0Lgg0L/QuNGI0LXRgiIgIlNRTCIKCiAgICAgICAgYmFuay5hYnMgLT4gYmFuay5hYnNEQiAi0J7QsdGA0LDQsdC+0YLQutCwINC4INGF0YDQsNC90LXQvdC40LUg0LTQsNC90L3Ri9GFIiAiUEwtU1FMIgogICAgICAgIGJhbmsuYWJzIC0+IGJhbmsudGVsZWNvbUdhdGV3YXkgItCe0YLQv9GA0LDQstC70Y/QtdGCINC60L7QvNC80LDQvdC00YMg0L3QsCDQvtC/0L7QstC10YnQtdC90LjQtSDQutC70LjQtdC90YLQsCIKICAgICAgICBiYW5rLmFicyAtPiBjYWxsQ2VudGVyICLQl9Cw0L/RgNCw0YjQuNCy0LDQtdGCINGB0L/QuNGB0L7QuiDQvtGC0LrRgNGL0YLRi9GFINC30LDRj9Cy0L7Quiwg0L7RgdGC0LDQstC70LXQvdC90YvRhSDQsiBjYWxsLdGG0LXQvdGC0YDQtSIKICAgICAgICBiYW5rLmFicyAtPiBiYW5rLm1lc3NhZ2VCdXMgItCh0YfQuNGC0YvQstCw0LXRgiDQt9Cw0Y/QstC60Lgg0L3QsCDQvtGC0LrRgNGL0YLQuNC1INC00LXQv9C+0LfQuNGC0LAg0YEg0LLQvtC30LzQvtC20L3QvtC5INC00LvRjyDQvdC10LPQviIKCiAgICAgICAgYmFuay5yYXRlc1NlcnZpY2UgLT4gYmFuay5maWxlc1N0b3JhZ2UgItCh0YfQuNGC0YvQstCw0LXRgiDQuNC30LzQtdC90LXQvdC40Y8g0LIg0LXQttC10LTQvdC10LLQvdC+0LwgWExTLdC+0YLRh9GR0YLQtSDQv9C+INC/0YDQvtGG0LXQvdGC0L3Ri9C8INGB0YLQsNCy0LrQsNC8IiAiSW5vdGlmeS9QaHBTcHJlYWRzaGVldCIKICAgICAgICBiYW5rLnJhdGVzU2VydmljZSAtPiBiYW5rLm1lc3NhZ2VCdXMgItCh0L7QvtCx0YnQsNC10YIg0L7QsSDQuNC30LzQtdC90LXQvdC40Y/RhSDQsiDQv9GA0L7RhtC10L3RgtC90YvRhSDRgdGC0LDQstC60LDRhSIgIkpTT04iIFwKCiAgICAgICAgYmFuay53YSAtPiBiYW5rLndhREIgItCn0LjRgtCw0LXRgiDRgdC/0LjRgdC+0Log0LTQtdC/0L7Qt9C40YLQvtCyLCDQv9C40YjQtdGCINC30LDRj9Cy0LrQuCIgIlNRTCIKICAgICAgICBiYW5rLndhIC0+IGJhbmsubWVzc2FnZUJ1cyAi0KHQvtC+0LHRidCw0LXRgiDQviDQt9Cw0Y/QstC60LUg0L3QsCDQvtGC0LrRgNGL0YLQuNC1INC00LXQv9C+0LfQuNGC0LAiICJKU09OIgoKICAgICAgICBiYW5rLnRlbGVjb21HYXRld2F5IC0+IHRlbGVjb20gItCX0LDQv9GA0LDRiNC40LLQsNC10YIg0L7RgtC/0YDQsNCy0LrRgyBTTVMiICJIVFRQLCBKU09OIgoKICAgICAgICBjYWxsQ2VudGVyIC0+IHBhcnRuZXJDYWxsQ2VudGVyICLQl9Cw0L/RgNCw0YjQuNCy0LDQtdGCINGB0L/QuNGB0L7QuiDQvtGC0LrRgNGL0YLRi9GFINC30LDRj9Cy0L7Quiwg0L7RgdGC0LDQstC70LXQvdC90YvRhSDQsiBjYWxsLdGG0LXQvdGC0YDQtSIgIkhUVFBTLCBKU09OIgogICAgfQoKICAgIHZpZXdzIHsKICAgICAgICBzeXN0ZW1Db250ZXh0IGJhbmsgIlN5c3RlbURpYWdyYW0iIHsKICAgICAgICAgICAgaW5jbHVkZSAqCiAgICAgICAgICAgIGF1dG9sYXlvdXQgbHIKICAgICAgICB9CgogICAgICAgIGNvbnRhaW5lciBiYW5rICJDb250YWluZXJzIiB7CiAgICAgICAgICAgIGluY2x1ZGUgKgogICAgICAgIH0KCiAgICAgICAgc3R5bGVzIHsKICAgICAgICAgICAgZWxlbWVudCAiRWxlbWVudCIgewogICAgICAgICAgICAgICAgY29sb3IgIzA3NzNhZgogICAgICAgICAgICAgICAgc3Ryb2tlICMwNzczYWYKICAgICAgICAgICAgICAgIHN0cm9rZVdpZHRoIDcKICAgICAgICAgICAgICAgIHNoYXBlIHJvdW5kZWRib3gKICAgICAgICAgICAgfQogICAgICAgICAgICBlbGVtZW50ICJQZXJzb24iIHsKICAgICAgICAgICAgICAgIHNoYXBlIHBlcnNvbgogICAgICAgICAgICB9CiAgICAgICAgICAgIGVsZW1lbnQgIkRhdGFiYXNlIiB7CiAgICAgICAgICAgICAgICBzaGFwZSBjeWxpbmRlcgogICAgICAgICAgICB9CgogICAgICAgICAgICBlbGVtZW50ICJXZWJVSSIgewogICAgICAgICAgICAgICAgc2hhcGUgV2ViQnJvd3NlcgogICAgICAgICAgICB9CgogICAgICAgICAgICBlbGVtZW50ICJNaWNyb3NlcnZpY2UiIHsKICAgICAgICAgICAgICAgIHNoYXBlIEhleGFnb24KICAgICAgICAgICAgfQoKICAgICAgICAgICAgZWxlbWVudCAiQnVzIiB7CiAgICAgICAgICAgICAgICBzaGFwZSBQaXBlCiAgICAgICAgICAgIH0KCiAgICAgICAgICAgIGVsZW1lbnQgIkJvdW5kYXJ5IiB7CiAgICAgICAgICAgICAgICBzdHJva2VXaWR0aCA1CiAgICAgICAgICAgIH0KCiAgICAgICAgICAgIGVsZW1lbnQgIkV4dGVybmFsIiB7CiAgICAgICAgICAgICAgICBzdHJva2UgZ3JheQogICAgICAgICAgICB9CgogICAgICAgICAgICByZWxhdGlvbnNoaXAgIlJlbGF0aW9uc2hpcCIgewogICAgICAgICAgICAgICAgdGhpY2tuZXNzIDQKICAgICAgICAgICAgfQogICAgICAgIH0KICAgIH0KCiAgICBjb25maWd1cmF0aW9uIHsKICAgICAgICBzY29wZSBzb2Z0d2FyZXN5c3RlbQogICAgfQoKfQ=="
+  },
+  "views" : {
+    "configuration" : {
+      "branding" : { },
+      "lastSavedView" : "Containers",
+      "metadataSymbols" : "SquareBrackets",
+      "styles" : {
+        "elements" : [ {
+          "strokeWidth" : 5,
+          "tag" : "Boundary"
+        }, {
+          "shape" : "Pipe",
+          "tag" : "Bus"
+        }, {
+          "shape" : "Cylinder",
+          "tag" : "Database"
+        }, {
+          "color" : "#0773af",
+          "shape" : "RoundedBox",
+          "stroke" : "#0773af",
+          "strokeWidth" : 7,
+          "tag" : "Element"
+        }, {
+          "stroke" : "#808080",
+          "tag" : "External"
+        }, {
+          "shape" : "Hexagon",
+          "tag" : "Microservice"
+        }, {
+          "shape" : "Person",
+          "tag" : "Person"
+        }, {
+          "shape" : "WebBrowser",
+          "tag" : "WebUI"
+        } ],
+        "relationships" : [ {
+          "tag" : "Relationship",
+          "thickness" : 4
+        } ]
+      },
+      "terminology" : { }
+    },
+    "containerViews" : [ {
+      "dimensions" : {
+        "height" : 3316,
+        "width" : 6012
+      },
+      "elements" : [ {
+        "id" : "1",
+        "x" : 1640,
+        "y" : 120
+      }, {
+        "id" : "2",
+        "x" : 2610,
+        "y" : 110
+      }, {
+        "id" : "3",
+        "x" : 4140,
+        "y" : 1010
+      }, {
+        "id" : "4",
+        "x" : 4170,
+        "y" : 1520
+      }, {
+        "id" : "8",
+        "x" : 1730,
+        "y" : 2830
+      }, {
+        "id" : "9",
+        "x" : 2720,
+        "y" : 2830
+      }, {
+        "id" : "11",
+        "x" : 2585,
+        "y" : 975
+      }, {
+        "id" : "12",
+        "x" : 3320,
+        "y" : 965
+      }, {
+        "id" : "13",
+        "x" : 1608,
+        "y" : 958
+      }, {
+        "id" : "16",
+        "x" : 850,
+        "y" : 970
+      }, {
+        "id" : "17",
+        "x" : 2690,
+        "y" : 1560
+      }, {
+        "id" : "18",
+        "x" : 3329,
+        "y" : 2208
+      }, {
+        "id" : "19",
+        "x" : 2700,
+        "y" : 2205
+      }, {
+        "id" : "20",
+        "x" : 329,
+        "y" : 2208
+      }, {
+        "id" : "21",
+        "x" : 1079,
+        "y" : 2208
+      }, {
+        "id" : "22",
+        "x" : 335,
+        "y" : 1370
+      } ],
+      "externalSoftwareSystemBoundariesVisible" : false,
+      "key" : "Containers",
+      "name" : "Container View: Банк Стандарт",
+      "order" : 2,
+      "paperSize" : "A2_Landscape",
+      "relationships" : [ {
+        "id" : "23"
+      }, {
+        "id" : "25"
+      }, {
+        "id" : "27"
+      }, {
+        "id" : "28"
+      }, {
+        "id" : "30"
+      }, {
+        "id" : "34"
+      }, {
+        "id" : "35",
+        "vertices" : [ {
+          "x" : 1470,
+          "y" : 1890
+        } ]
+      }, {
+        "id" : "36",
+        "vertices" : [ {
+          "x" : 1865,
+          "y" : 1680
+        } ]
+      }, {
+        "id" : "37"
+      }, {
+        "id" : "38"
+      }, {
+        "id" : "39"
+      }, {
+        "id" : "40"
+      }, {
+        "id" : "42",
+        "vertices" : [ {
+          "x" : 1679,
+          "y" : 2208
+        } ]
+      }, {
+        "id" : "43"
+      }, {
+        "id" : "44"
+      }, {
+        "id" : "45"
+      }, {
+        "id" : "46"
+      }, {
+        "id" : "47"
+      } ],
+      "softwareSystemId" : "10"
+    } ],
+    "systemContextViews" : [ {
+      "automaticLayout" : {
+        "applied" : true,
+        "edgeSeparation" : 0,
+        "implementation" : "Graphviz",
+        "nodeSeparation" : 300,
+        "rankDirection" : "LeftRight",
+        "rankSeparation" : 300,
+        "vertices" : false
+      },
+      "dimensions" : {
+        "height" : 2900,
+        "width" : 2300
+      },
+      "elements" : [ {
+        "id" : "1",
+        "x" : 200,
+        "y" : 159
+      }, {
+        "id" : "2",
+        "x" : 200,
+        "y" : 859
+      }, {
+        "id" : "3",
+        "x" : 200,
+        "y" : 1559
+      }, {
+        "id" : "4",
+        "x" : 200,
+        "y" : 2259
+      }, {
+        "id" : "8",
+        "x" : 1650,
+        "y" : 959
+      }, {
+        "id" : "9",
+        "x" : 1650,
+        "y" : 1559
+      }, {
+        "id" : "10",
+        "x" : 900,
+        "y" : 1259
+      } ],
+      "enterpriseBoundaryVisible" : true,
+      "key" : "SystemDiagram",
+      "name" : "System Context View: Банк Стандарт",
+      "order" : 1,
+      "relationships" : [ {
+        "id" : "24"
+      }, {
+        "id" : "26"
+      }, {
+        "id" : "29"
+      }, {
+        "id" : "31"
+      }, {
+        "id" : "41"
+      }, {
+        "id" : "48"
+      } ],
+      "softwareSystemId" : "10"
+    } ]
+  }
+}
